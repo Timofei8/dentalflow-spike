@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>DentalFlow — технический эксперимент</title>
+    <!-- Официальный скрипт Telegram Mini Apps -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;font-family:-apple-system,system-ui,sans-serif}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}body{padding:16px 16px calc(24px + env(safe-area-inset-bottom));background:var(--tg-theme-bg-color,#f8f7f5);color:var(--tg-theme-text-color,#25282d);margin:0}h1{margin:4px 0 2px;font-size:19px}.sub{opacity:.65;margin-bottom:14px;font-size:13px}.check{background:var(--tg-theme-secondary-bg-color,#fff);border-radius:12px;gap:10px;margin:6px 0;padding:10px 12px;font-size:14px;display:flex}.check b{display:block}.check small{opacity:.7;word-break:break-all;margin-top:2px;display:block}.st{flex-shrink:0;width:22px}button{font:inherit;background:var(--tg-theme-button-color,#526c8a);color:var(--tg-theme-button-text-color,#fff);border:0;border-radius:10px;margin:6px 6px 0 0;padding:11px 14px;font-weight:600}.note{opacity:.7;margin-top:16px;font-size:12.5px;line-height:1.45}</style>
+    <script type="module" crossorigin src="./assets/index-CI7Blqnl.js"></script>
+  </head>
+  <body>
+    <h1>DentalFlow · технический эксперимент</h1>
+    <div class="sub">Проверка входа через Telegram, прав доступа, реального времени и записи голоса. Без медицинских данных.</div>
+    <div id="checks"></div>
+    <div>
+      <button id="write">Разрешить боту писать мне</button>
+      <button id="voice">Записать голос 3 сек</button>
+      <button id="copy">Скопировать отчёт</button>
+    </div>
+    <audio id="player" controls style="width:100%; margin-top:12px; display:none"></audio>
+    <div class="note">Нажмите «Скопировать отчёт» и пришлите текст в чат с Claude. Отчёт не содержит токенов и ключей.</div>
+  </body>
+</html>
