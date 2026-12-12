@@ -13,11 +13,25 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="DentalFlow" />
-    <!-- default: iPhone сам рисует строку часов цветом theme-color (меняется с темой), контент начинается под ней. -->
+    <!-- Строка часов у значка на рабочем столе (D73). Тёмная тема — black-translucent: приложение на весь экран, под чёлкой
+         и Dynamic Island, часы белые на тёмном. Светлая — default: iPhone рисует строку часов сам цветом theme-color
+         (белые часы на светлом фоне были бы не видны). iPhone читает эти теги при запуске — поэтому выставляем их
+         до загрузки приложения, по сохранённой теме. -->
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem('df-prefs') || '{}');
+          var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#F2F2F7');
+          document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute('content', dark ? 'black-translucent' : 'default');
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        } catch (e) { /* по умолчанию — светлая */ }
+      })();
+    </script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script type="module" crossorigin src="./assets/index-BVuqSh6n.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1MNxqAoI.css">
+    <script type="module" crossorigin src="./assets/index-DwCbojFh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HaX1LfS-.css">
   </head>
   <body>
     <div id="root"></div>
