@@ -11,7 +11,7 @@ self.addEventListener('push', (e) => {
   e.waitUntil(self.registration.showNotification(title, {
     body: d.body || '',
     icon: 'icons/icon-192.png',
-    badge: 'icons/icon-192.png',
+    badge: 'icons/badge-96.png',
     tag: d.tag || 'dentalflow',
     renotify: true,
     silent: !!d.silent,               // тихие часы в режиме «беззвучно» (D70)
