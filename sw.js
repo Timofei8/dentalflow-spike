@@ -1,8 +1,37 @@
 // Фоновый обработчик DentalFlow (D71): показывает уведомления приложения и открывает нужный раздел по нажатию.
 // Страницы и данные НЕ кеширует: медицинские данные не хранятся на устройстве, обновления приходят сразу.
+// Хранит только файлы самой программы из assets/ (D103): имя содержит отпечаток содержимого, поэтому файл с тем же
+// именем никогда не меняется, а новая версия приходит под новым именем.
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+
+const CODE = 'df-code-1';
+const CODE_FILE = new RegExp(`^${self.registration.scope.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}assets/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\\.(js|css|woff2)$`);
+const KEEP_FILES = 24;
+
+async function codeFile(req) {
+  let store = null;
+  try {
+    store = await caches.open(CODE);
+    const hit = await store.match(req.url);
+    if (hit) return hit;
+  } catch { store = null; /* хранилище недоступно — просто сеть */ }
+  const r = await fetch(req);
+  if (store && r.status === 200) {
+    const copy = r.clone();
+    try {
+      await store.put(req.url, copy);
+      const keys = await store.keys();                       // старые версии — убрать, начиная с самых давних
+      await Promise.all(keys.slice(0, Math.max(0, keys.length - KEEP_FILES)).map((k) => store.delete(k)));
+    } catch { /* нет места — не критично */ }
+  }
+  return r;
+}
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method === 'GET' && CODE_FILE.test(e.request.url)) e.respondWith(codeFile(e.request));
+});
 
 self.addEventListener('push', (e) => {
   let d = {};
