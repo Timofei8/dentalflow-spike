@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#F2F2F7" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="robots" content="noindex" />
     <title>DentalFlow</title>
     <!-- Значок на рабочем столе телефона (D65): открывается как отдельное приложение, без Telegram. -->
@@ -24,14 +24,14 @@
         try {
           var p = JSON.parse(localStorage.getItem('df-prefs') || '{}');
           var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#F2F2F7');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0B1013' : '#FFFFFF');
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         } catch (e) { /* по умолчанию — светлая */ }
       })();
     </script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script type="module" crossorigin src="./assets/index-DkRKxJhD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-u1nlPSU3.css">
+    <script type="module" crossorigin src="./assets/index-xb3B2Jmr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDJqJwS-.css">
   </head>
   <body>
     <div id="root"></div>
