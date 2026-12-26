@@ -16,25 +16,22 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="DentalFlow" />
-    <!-- Строка часов у значка на рабочем столе (D73). Тёмная тема — black-translucent: приложение на весь экран, под чёлкой
-         и Dynamic Island, часы белые на тёмном. Светлая — default: iPhone рисует строку часов сам цветом theme-color
-         (белые часы на светлом фоне были бы не видны). iPhone читает эти теги при запуске — поэтому выставляем их
-         до загрузки приложения, по сохранённой теме. -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- Строка часов у значка на рабочем столе (D99): тега apple-mobile-web-app-status-bar-style НЕТ намеренно.
+         С black-translucent iOS 26–27 делает окно короче экрана на высоту строки часов: вкладки висят над нижним краем,
+         шапка размыта (WebKit 301994, 317153; Apple советует тег убрать). iPhone запоминает его при установке значка. -->
     <script>
       (function () {
         try {
           var p = JSON.parse(localStorage.getItem('df-prefs') || '{}');
           var dark = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
           document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#F2F2F7');
-          document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute('content', dark ? 'black-translucent' : 'default');
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         } catch (e) { /* по умолчанию — светлая */ }
       })();
     </script>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script type="module" crossorigin src="./assets/index-DMRmHSCX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BLRMzAHA.css">
+    <script type="module" crossorigin src="./assets/index-sPHdZDP7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DPGJLBiC.css">
   </head>
   <body>
     <div id="root"></div>
